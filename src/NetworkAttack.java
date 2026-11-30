@@ -23,4 +23,11 @@ public class NetworkAttack extends SecurityThreat {
         this.targetIP = targetIP;
         this.trafficLevel = trafficLevel;
     }
+    @Override
+    public void displayDetails() {
+        super.displayDetails();
+        IO.println("Source IP: " + sourceIP);
+        IO.println("Target IP: " + targetIP);
+        IO.println("Traffic Level: " + trafficLevel);
+    }
 }
