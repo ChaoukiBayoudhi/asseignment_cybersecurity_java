@@ -1,14 +1,21 @@
 import enumerations.MalwareType;
 
-void main(){
-    MalwareAttack malwareAttack = new MalwareAttack();
-    malwareAttack.setId(11);
-    malwareAttack.setDescription("A malware attack");
-    malwareAttack.setSeverity(1);
-    malwareAttack.setSource("source 1");
-    malwareAttack.setDetectedAt(LocalDate.now());
-    malwareAttack.setFileName("malware1.xyz");
-    malwareAttack.setMalwareType(MalwareType.TROJAN);
-    malwareAttack.setQuarantine(false);
-    malwareAttack.displayDetails();
+import java.time.LocalDateTime;
+
+void main() {
+        PhishingAttack psAttack = new PhishingAttack(
+                        12, "Phishing attack", 5, LocalDateTime.now(), "source 2",
+                        "sender 1", true, true);
+
+        IO.println("Phishing Info :");
+        psAttack.displayDetails();
+
+        MalwareAttack malwareAttack = new MalwareAttack(
+                        11, "A malware attack", 1, LocalDateTime.now(), "source 1",
+                        "malware1.xyz", MalwareType.TROJAN, false);
+
+        IO.println("Malware Info :");
+        malwareAttack.displayDetails();
+
+
 }

@@ -1,15 +1,25 @@
-import enumerations.TrafficLevel;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
+import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 
+import java.time.LocalDateTime;
+
+@SuperBuilder
 @Getter
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-
-public class PhishingAttack extends SecurityThreat{
+@Accessors(fluent = true, chain = true)
+@NoArgsConstructor
+public class PhishingAttack extends SecurityThreat {
     String senderAddress;
     boolean containsLinks;
-    String requestsCredentials;
+    boolean requestsCredentials;
+
+    public PhishingAttack(int id, String description, int severity, LocalDateTime detectedAt, String source,
+            String senderAddress, boolean containsLinks, boolean requestsCredentials) {
+        super(id, description, severity, detectedAt, source);
+        this.senderAddress = senderAddress;
+        this.containsLinks = containsLinks;
+        this.requestsCredentials = requestsCredentials;
+    }
 }
