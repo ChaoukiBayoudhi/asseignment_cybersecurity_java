@@ -22,4 +22,12 @@ public class PhishingAttack extends SecurityThreat {
         this.containsLinks = containsLinks;
         this.requestsCredentials = requestsCredentials;
     }
+    @Override
+    public void displayDetails() {
+        super.displayDetails();
+        IO.println("Sender Address: " + senderAddress);
+        IO.println("Contains Links ? " + containsLinks);
+        IO.println("Requests Credentials ? " + requestsCredentials);
+
+    }
 }
